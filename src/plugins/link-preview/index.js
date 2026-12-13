@@ -1,6 +1,6 @@
 // @ts-check
-/** @import { LinkPreviewData } from '../../shared/blockDataTypes.js' */
-/** @import { BlockPluginDefinition, BlockCapabilities, DataTask } from '../../plugin-kit/types' */
+/** @import { LinkPreviewData } from '@shelamkoff/rector-model/shared/blockDataTypes.js' */
+/** @import { BlockPluginDefinition, BlockCapabilities, DataTask } from '@shelamkoff/rector-model/plugin-kit/types' */
 
 import { setSafeUrlAttribute } from '@shelamkoff/rector-model/plugin-kit/index.js'
 import { linkPreviewDataSchema } from '@shelamkoff/rector-model/shared/blockSchemas/linkPreview.js'
@@ -55,7 +55,7 @@ export function createLinkPreviewPlugin(config={}){
         return {...value,url,domain:host(url)}
       },
     })),
-    settings:Object.freeze(/** @satisfies {import('../../plugin-kit/types').SettingsActionCapability<LinkPreviewData> & {presentation: 'plugin'}} */ ({
+    settings:Object.freeze(/** @satisfies {import('@shelamkoff/rector-model/plugin-kit/types').SettingsActionCapability<LinkPreviewData> & {presentation: 'plugin'}} */ ({
       presentation:/** @type {'plugin'} */('plugin'),
       kind:/** @type {'actions'} */('actions'),
       actions(data){
