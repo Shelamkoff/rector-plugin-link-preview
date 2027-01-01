@@ -19,6 +19,22 @@ test('pasting a single URL creates a preview, while a sentence stays text', () =
   assert.equal(preview.data.domain, 'docs.example.org')
 })
 
+test('converting a URL decodes rich text exactly once and preserves literal plain text', () => {
+  const { conversion } = createLinkPreviewPlugin().capabilities
+  const url = 'https://docs.example.org/search?tag=vue&page=2'
+  const encoded = 'https://docs.example.org/search?tag=vue&amp;page=2'
+  for (const [kind, text, expected] of [
+    ['rich-text', encoded, url],
+    ['rich-text', `<b>${encoded}</b>`, url],
+    ['rich-text', 'https://docs.example.org/search?tag=vue&amp;amp;page=2', encoded],
+    ['plain-text', encoded, encoded],
+  ]) {
+    const preview = conversion.import({ kind, data: { text } }, { ownerDocument })
+    assert.equal(preview.url, expected)
+    assert.equal(preview.domain, 'docs.example.org')
+  }
+})
+
 test('changing the card layout preserves the link and its edited title', () => {
   const { settings, conversion } = createLinkPreviewPlugin().capabilities
   const original = Object.freeze({ url: 'https://example.org/', title: 'Guide', template: 'minimal' })
